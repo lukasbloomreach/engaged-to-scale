@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engaged to Scale · Bloomreach Engagement, step by step</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Engaged to <mark>Scale</mark></a>
+  <span class="top-note">Bloomreach Engagement, one animated step at a time</span>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Course">
+    <div class="side-head"><span>Course</span><span id="lesson-count"></span></div>
+    <div id="modules"></div>
+    <div class="progress"><span>Progress</span><span id="progress"></span></div>
+  </nav>
+
+  <main class="stage">
+    <div class="crumb" id="crumb"></div>
+    <div class="title-row">
+      <h1 id="title"></h1>
+      <div class="pills" id="pills"></div>
+    </div>
+    <p class="summary" id="summary"></p>
+
+    <section class="canvas">
+      <div class="chips" id="chips"></div>
+      <div class="canvas-tools">
+        <button id="replay" title="Replay this step (R)">↻ Replay step</button>
+        <button id="pause" title="Pause (Space)">❚❚ Pause</button>
+      </div>
+      <div class="diagram-wrap"><div class="diagram" id="diagram"></div></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="timeline-box">
+      <div class="timeline-head"><span>In this lesson</span><span id="step-of"></span></div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+  </main>
+
+  <aside class="panel">
+    <div class="step-card">
+      <div class="step-head"><span id="step-num"></span><span class="tag" id="tag"></span></div>
+      <h2 id="step-title"></h2>
+      <div class="step-body" id="step-body"></div>
+      <div class="step-nav">
+        <button id="back">← Back</button>
+        <button id="next" class="primary"></button>
+      </div>
+      <div class="keys"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>R</kbd> replay · <kbd>Space</kbd> pause</div>
+    </div>
+    <div class="learn-card">
+      <h3>You'll learn</h3>
+      <ul id="learn"></ul>
+    </div>
+  </aside>
+</div>
+
+<script src="lessons/course.js"></script>
+<script src="lessons/identity.js"></script>
+<script src="lessons/jinja-sandbox.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
