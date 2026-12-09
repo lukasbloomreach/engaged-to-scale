@@ -126,6 +126,34 @@ function renderDiagram(lesson, s) {
       ${c.lines ? `<ul>${c.lines.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}</div>`).join('');
 
   $('diagram').innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${edges}</svg>${nodeHtml}${cardHtml}`;
+  fit();
+}
+
+// Shrink boxes (not positions) until none overflow the diagram or overlap each other.
+// Uses offset* so the pop-in transform doesn't skew the measurement.
+function fit() {
+  const d = $('diagram');
+  const boxes = () => [...d.querySelectorAll('.node, .card')].map(e => ({
+    l: e.offsetLeft - e.offsetWidth / 2, t: e.offsetTop - e.offsetHeight / 2,
+    r: e.offsetLeft + e.offsetWidth / 2, b: e.offsetTop + e.offsetHeight / 2,
+  }));
+  const bad = () => {
+    const bs = boxes(), W = d.clientWidth, H = d.clientHeight;
+    if (bs.some(b => b.l < 0 || b.r > W || b.t < 10 || b.b > H)) return true;
+    return bs.some((a, i) => bs.slice(i + 1).some(b =>
+      Math.min(a.r, b.r) - Math.max(a.l, b.l) > 4 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 4));
+  };
+  let f = 1;
+  d.style.setProperty('--fit', f);
+  while (f > 0.75 && bad()) d.style.setProperty('--fit', f = +(f * 0.92).toFixed(3));
+  // Still sticking out (wide node at an edge, tall code card): push it back inside.
+  for (const e of d.querySelectorAll('.node, .card')) {
+    const hw = e.offsetWidth / 2, hh = e.offsetHeight / 2;
+    const x = Math.min(Math.max(e.offsetLeft, hw), d.clientWidth - hw);
+    const y = Math.min(Math.max(e.offsetTop, hh + 10), d.clientHeight - hh);
+    if (x !== e.offsetLeft) e.style.left = x + 'px';
+    if (y !== e.offsetTop) e.style.top = y + 'px';
+  }
 }
 
 // Minimal Jinja highlighting: delimiters and strings.
@@ -152,4 +180,5 @@ document.addEventListener('keydown', e => {
   else if (e.key === ' ') { e.preventDefault(); setPaused(!paused); }
 });
 window.addEventListener('hashchange', render);
+window.addEventListener('resize', render);
 render();
