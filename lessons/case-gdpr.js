@@ -11,6 +11,7 @@
   const REQ = '#c98a1b', FLOW = '#3f6f9a', OK = '#3f8f5a', BAD = '#c2412d', API = '#7a5aa6';
 
   LESSONS['case-gdpr'] = {
+    flow: true, // scenario-style: animated edges run left to right
     title: 'GDPR Anonymisation',
     summary: 'Tom asks to be forgotten, and legal wants old profiles cleaned up. Learn what anonymization removes and keeps, why unflagged PII survives it, and how a wrong filter in a retention scenario erases far more than intended, with no undo.',
     minutes: 14, level: 'Advanced',
@@ -26,13 +27,13 @@
     nodes: {
       inbox: { x: 130, y: 100, kind: 'device', icon: '📧', label: 'Privacy inbox', sub: 'privacy@shop.example' },
       tom: { x: 420, y: 100, kind: 'profile', icon: '👤', label: 'Tom' },
-      dm: { x: 720, y: 100, icon: '🗂️', label: 'Data manager', sub: 'PII flags' },
+      dm: { x: 130, y: 100, icon: '🗂️', label: 'Data manager', sub: 'PII flags' },
       api: { x: 420, y: 300, kind: 'engine', icon: '🔌', label: 'Anonymize API' },
       bq: { x: 720, y: 300, icon: '🗄️', label: 'Loomi BigQuery' },
-      trigger: { x: 130, y: 100, kind: 'engine', icon: '⚡', label: 'Repeat', sub: 'monthly' },
-      cond: { x: 420, y: 100, icon: '🔀', label: 'Condition' },
-      webhook: { x: 720, y: 100, icon: '🪝', label: 'Webhook', sub: 'POST …/anonymize' },
-      audience: { x: 420, y: 300, kind: 'profile', icon: '👥', label: 'Matched profiles' },
+      trigger: { x: 110, y: 100, kind: 'engine', icon: '⚡', label: 'Repeat', sub: 'monthly' },
+      cond: { x: 330, y: 100, icon: '🔀', label: 'Condition' },
+      webhook: { x: 550, y: 100, icon: '🪝', label: 'Webhook', sub: 'POST …/anonymize' },
+      audience: { x: 770, y: 100, kind: 'profile', icon: '👥', label: 'Matched profiles' },
       filter: { x: 130, y: 300, icon: '🔎', label: 'Customer filter' },
     },
     steps: [
@@ -180,7 +181,7 @@
         chips: [{ label: 'Expected', value: '~210k' }, { label: 'Counted', value: '212,400', tone: 'ok' }, { label: 'Sample check', value: '20 / 20 ok', tone: 'ok' }, { label: 'Profiles touched', value: '0', tone: 'ok' }],
         nodes: {
           filter: { sub: 'no purchase 3y <b>AND</b> no session 3y<br>not account holder<br>created &gt; 3y ago', badge: 'count', badgeTone: 'ok' },
-          audience: { sub: 'sample: 20 profiles', badge: '212,400', badgeTone: 'ok' },
+          audience: { x: 420, y: 300, sub: 'sample: 20 profiles', badge: '212,400', badgeTone: 'ok' },
         },
         edges: [{ from: 'filter', to: 'audience', color: OK, label: 'count' }],
         cards: [{ x: 750, y: 260, w: 300, title: 'Review checklist', lines: [
@@ -208,7 +209,7 @@
           cond: { sub: 'tested filter (AND)', badge: 'reviewed', badgeTone: 'ok' },
           webhook: { label: 'Add event', icon: '🏷️', sub: 'anonymization_candidate', badge: 'dry run', badgeTone: 'ok' },
           audience: { label: 'Candidates', sub: 'events counted', badge: '212,400', badgeTone: 'ok' },
-          api: { x: 720, y: 300, sub: 'after review<br>behind a customer limit', tone: 'ghost', badge: 'next' },
+          api: { x: 770, y: 320, sub: 'after review<br>behind a customer limit', tone: 'ghost', badge: 'next' },
         },
         edges: [
           { from: 'trigger', to: 'cond', color: FLOW },

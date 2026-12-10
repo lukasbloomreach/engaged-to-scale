@@ -35,6 +35,13 @@ for (const id of ids) {
     for (const e of s.edges || []) for (const end of [e.from, e.to])
       if (!L.nodes[end] && !cardIds.includes(end)) errs.push(`${at}: edge end "${end}" is neither a node nor a card id`);
     const pts = [...Object.entries(s.nodes || {}).map(([n, o]) => ({ ...L.nodes[n], ...o })), ...(s.cards || [])];
+    // Scenario canvases read left to right: an animated edge may not point left unless marked as a loop.
+    if (L.flow) for (const e of s.edges || []) {
+      if (e.back || e.dots === false) continue;
+      const pos = n => L.nodes[n] ? { ...L.nodes[n], ...(s.nodes || {})[n] } : (s.cards || []).find(c => c.id === n);
+      const a = pos(e.from), b = pos(e.to);
+      if (b.x < a.x - 40) errs.push(`${at}: edge ${e.from}→${e.to} runs right-to-left (flow lesson)`);
+    }
     for (const p of pts) if (!(p.x >= 60 && p.x <= 940 && p.y >= 50 && p.y <= 480)) errs.push(`${at}: position ${p.x},${p.y} outside 60–940 × 50–480`);
   });
   if (L.steps?.at(-1)?.tag !== 'Recap') errs.push('last step is not Recap');

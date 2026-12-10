@@ -12,6 +12,7 @@
   const GUARDED = '{% set lines = [] %}\n{% for p in products %}\n{% set item = catalog[p.product_id] %}\n{% if item and item.stock > 0 %}\n{% append item.price * p.quantity to lines %}\n<p><img src="{{ item.image | default("https://shop.example/i/none.png", true) }}"> {{ item.title }} x{{ p.quantity }}: {{ "%.2f" | format(item.price * p.quantity) }} EUR</p>\n{% endif %}\n{% endfor %}\n{% if lines | length == 0 %}{% abort %}{% endif %}\n<p>Total: {{ "%.2f" | format(lines | sum) }} EUR</p>';
 
   LESSONS['case-abandoned-cart'] = {
+    flow: true, // scenario-style: animated edges run left to right
     title: 'Abandoned Cart',
     summary: 'Time to use everything at once: build the abandoned cart flow for shop.example from a brief, watch the first draft spam buyers, then fix it with conditions, consent, the catalog, a guarded Jinja block and a weblayer for anonymous carts.',
     minutes: 14, level: 'Intermediate',
@@ -26,15 +27,15 @@
     ],
     legend: [[EVT, 'tracked event'], [FLOW, 'scenario flow'], [OK, 'sent / shown'], [WEB, 'onsite'], [BAD, 'problem']],
     nodes: {
-      site: { x: 130, y: 100, kind: 'device', icon: '🛒', label: 'shop.example' },
-      trigger: { x: 420, y: 100, kind: 'engine', icon: '⚡', label: 'On event', sub: 'cart_update' },
-      wait: { x: 720, y: 100, icon: '⏳', label: 'Wait', sub: '4 hours' },
-      cond: { x: 720, y: 290, icon: '🔀', label: 'Conditions' },
-      email: { x: 720, y: 445, icon: '✉️', label: 'Email', sub: 'cart reminder' },
-      profile: { x: 130, y: 300, kind: 'profile', icon: '👤', label: 'Maya' },
+      site: { x: 120, y: 200, kind: 'device', icon: '🛒', label: 'shop.example' },
+      trigger: { x: 270, y: 200, kind: 'engine', icon: '⚡', label: 'On event', sub: 'cart_update' },
+      wait: { x: 440, y: 200, icon: '⏳', label: 'Wait', sub: '4 hours' },
+      cond: { x: 610, y: 200, icon: '🔀', label: 'Conditions' },
+      email: { x: 920, y: 200, icon: '✉️', label: 'Email', sub: 'cart reminder' },
+      profile: { x: 130, y: 400, kind: 'profile', icon: '👤', label: 'Maya' },
       catalog: { x: 500, y: 400, icon: '📦', label: 'Catalog', sub: 'products' },
-      ab: { x: 420, y: 290, icon: '⚖️', label: 'A/B split' },
-      weblayer: { x: 420, y: 300, icon: '🪧', label: 'Weblayer', sub: 'cart banner' },
+      ab: { x: 770, y: 200, icon: '⚖️', label: 'A/B split' },
+      weblayer: { x: 440, y: 400, icon: '🪧', label: 'Weblayer', sub: 'cart banner' },
     },
     steps: [
       {
@@ -78,7 +79,7 @@
           <p>It looks complete. It is easy to read. It works in a quick test with one cart change.</p>`,
         changed: [['+', 'On event <code>cart_update</code> → Wait 4 h → Email']],
         chips: [{ label: 'Nodes', value: '3' }, { label: 'Entries / day', value: '1,800', tone: 'warn' }, { label: 'Checks', value: 'none', tone: 'warn' }, { label: 'Emails sent', value: '?' }],
-        nodes: { site: { sub: '600 carts / day' }, trigger: {}, wait: {}, email: { y: 290, badge: 'draft' } },
+        nodes: { site: { sub: '600 carts / day' }, trigger: {}, wait: {}, email: { badge: 'draft' } },
         edges: [
           { from: 'site', to: 'trigger', color: EVT, label: 'cart_update' },
           { from: 'trigger', to: 'wait', color: FLOW },
@@ -96,13 +97,13 @@
         nodes: {
           site: { sub: '600 carts / day' },
           trigger: { badge: '3 entries', badgeTone: 'bad', tone: 'bad' }, wait: { badge: '3 waiting', badgeTone: 'bad' },
-          email: { y: 290, badge: '×3 per cart', badgeTone: 'bad', tone: 'bad' },
+          email: { badge: '×3 per cart', badgeTone: 'bad', tone: 'bad' },
         },
         edges: [
           { from: 'trigger', to: 'wait', color: BAD },
           { from: 'wait', to: 'email', color: BAD },
         ],
-        cards: [{ x: 300, y: 340, w: 300, title: "Maya's inbox", tone: 'bad', lines: ['10:02 add lamp → email 14:02', '10:05 add vase → email 14:05', '10:09 remove vase → email 14:09', '15:00 purchase (emails keep coming)'] }],
+        cards: [{ x: 300, y: 410, w: 300, title: "Maya's inbox", tone: 'bad', lines: ['10:02 add lamp → email 14:02', '10:05 add vase → email 14:05', '10:09 remove vase → email 14:09', '15:00 purchase (emails keep coming)'] }],
         learned: 2,
       },
       {
@@ -128,7 +129,7 @@
           { from: 'wait', to: 'cond', color: FLOW },
           { from: 'cond', to: 'email', color: OK, label: 'match' },
         ],
-        cards: [{ x: 300, y: 340, w: 300, title: 'Aggregates used', lines: ['last cart_update.product_list', 'last cart_update.timestamp', 'compared with event.timestamp'] }],
+        cards: [{ x: 300, y: 410, w: 300, title: 'Aggregates used', lines: ['last cart_update.product_list', 'last cart_update.timestamp', 'compared with event.timestamp'] }],
         learned: 2,
       },
       {
@@ -145,7 +146,7 @@
           trigger: { sub: 'cart_update<br>+ email + consent<br>+ no split in 7 d' }, wait: {},
           cond: { sub: 'consent still ✓<br>A and not B and C', badge: 'pass', badgeTone: 'ok' },
           ab: { sub: 'variant / control', badge: 'uplift', badgeTone: 'ok' },
-          email: { x: 420, y: 460, badge: 'variant only', badgeTone: 'ok' },
+          email: { badge: 'variant only', badgeTone: 'ok' },
         },
         edges: [
           { from: 'trigger', to: 'wait', color: FLOW },
@@ -206,7 +207,7 @@
           site: { sub: 'next visit' },
           profile: { label: 'Anonymous', sub: 'cookie: c-91b2<br>cart_update ×2', badge: 'no email', badgeTone: 'warn', tone: 'warn' },
           weblayer: { badge: 'shown', badgeTone: 'ok' },
-          email: { y: 290, tone: 'ghost', sub: 'needs email attribute', badge: 'skipped' },
+          email: { tone: 'ghost', sub: 'needs email attribute', badge: 'skipped' },
         },
         edges: [
           { from: 'profile', to: 'site', color: EVT, label: 'returns', bend: -60 },

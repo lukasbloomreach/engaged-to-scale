@@ -14,6 +14,7 @@
   const FLOW = '#c0613f', JIN = '#7a5aa6', OK = '#3f8f5a', BAD = '#c2412d';
 
   LESSONS['scenario-basics'] = {
+    flow: true, // scenario-style: animated edges run left to right
     title: 'Triggers, Waits and Conditions',
     summary: 'Build a welcome journey for Maya node by node: pick the trigger, gate it, wait, branch, and meet the traps in conditions, re-entry and A/B splits.',
     minutes: 11, level: 'Beginner',
@@ -28,15 +29,15 @@
     ],
     legend: [[FLOW, 'customer flow'], [JIN, 'Jinja'], [OK, 'sent'], [BAD, 'problem']],
     nodes: {
-      maya: { x: 110, y: 100, kind: 'profile', icon: '👤', label: 'Maya' },
-      trigger: { x: 370, y: 100, kind: 'device', icon: '⚡', label: 'On event', sub: 'registration' },
-      cond: { x: 630, y: 100, kind: 'engine', icon: '◇', label: 'Can we email?', sub: 'email has value<br>consent: newsletter' },
-      email: { x: 890, y: 100, icon: '✉️', label: 'Welcome email' },
-      wait: { x: 890, y: 300, kind: 'engine', icon: '⏳', label: 'Wait', sub: '2 days (fixed)' },
-      cond2: { x: 630, y: 300, kind: 'engine', icon: '◇', label: 'No purchase yet?' },
-      vip: { x: 370, y: 300, kind: 'engine', icon: '◇', label: 'Gold tier?', sub: 'Jinja condition' },
-      email2: { x: 110, y: 300, icon: '✉️', label: 'Voucher email', sub: '10% off' },
-      ab: { x: 370, y: 300, kind: 'engine', icon: '⑂', label: 'A/B split', sub: '50 : 50' },
+      maya: { x: 100, y: 420, kind: 'profile', icon: '👤', label: 'Maya' },
+      trigger: { x: 100, y: 230, kind: 'device', icon: '⚡', label: 'On event', sub: 'registration' },
+      cond: { x: 270, y: 230, kind: 'engine', icon: '◇', label: 'Can we email?', sub: 'email has value<br>consent: newsletter' },
+      email: { x: 440, y: 230, icon: '✉️', label: 'Welcome email' },
+      wait: { x: 610, y: 230, kind: 'engine', icon: '⏳', label: 'Wait', sub: '2 days (fixed)' },
+      cond2: { x: 780, y: 230, kind: 'engine', icon: '◇', label: 'No purchase yet?' },
+      vip: { x: 920, y: 230, kind: 'engine', icon: '◇', label: 'Gold tier?', sub: 'Jinja condition' },
+      email2: { x: 920, y: 420, icon: '✉️', label: 'Voucher email', sub: '10% off' },
+      ab: { x: 920, y: 230, kind: 'engine', icon: '⑂', label: 'A/B split', sub: '50 : 50' },
     },
     steps: [
       {
@@ -50,7 +51,7 @@
         chips: [{ label: 'Trigger', value: 'On event' }, { label: 'Entered', value: '1 (Maya)' }, { label: 'Emails sent', value: '0' }, { label: 'Gate', value: 'none yet', tone: 'warn' }],
         nodes: { maya: { sub: 'registration tracked', badge: 'new sign-up' }, trigger: { badge: 'listening', badgeTone: 'ok' } },
         edges: [{ from: 'maya', to: 'trigger', color: FLOW, label: 'registration' }],
-        cards: [{ x: 700, y: 330, w: 320, title: 'Trigger types', lines: ['<b>Now</b>: everyone, once', '<b>On date</b>: once, at a set time', '<b>Repeat</b>: daily, weekly, monthly', '<b>On event</b>: every time the event is tracked', '<b>On date attribute</b>: birthdays, renewals', '<b>API trigger</b>: a signal from outside'] }],
+        cards: [{ x: 600, y: 330, w: 320, title: 'Trigger types', lines: ['<b>Now</b>: everyone, once', '<b>On date</b>: once, at a set time', '<b>Repeat</b>: daily, weekly, monthly', '<b>On event</b>: every time the event is tracked', '<b>On date attribute</b>: birthdays, renewals', '<b>API trigger</b>: a signal from outside'] }],
         learned: 0,
       },
       {
@@ -93,8 +94,8 @@
         chips: [{ label: 'Renders', value: 'gold == "gold"', tone: 'bad' }, { label: 'Matches', value: '0 %', tone: 'bad' }, { label: 'Gold vouchers', value: '0', tone: 'bad' }, { label: 'Error shown', value: 'none', tone: 'warn' }],
         nodes: { wait: {}, vip: { tone: 'bad', badge: 'never True', badgeTone: 'bad' }, email2: { label: 'Gold voucher', sub: '20% off', tone: 'ghost', badge: '0 sent', badgeTone: 'bad' } },
         cards: [
-          { id: 'tpl', x: 230, y: 100, w: 300, title: 'Condition (code editor)', code: '{% set tier = "gold" %}\n{{ tier }} == "gold"' },
-          { id: 'out', x: 650, y: 100, w: 260, title: 'Renders as', code: 'gold == "gold"', tone: 'bad' },
+          { id: 'tpl', x: 260, y: 420, w: 300, title: 'Condition (code editor)', code: '{% set tier = "gold" %}\n{{ tier }} == "gold"' },
+          { id: 'out', x: 610, y: 430, w: 260, title: 'Renders as', code: 'gold == "gold"', tone: 'bad' },
         ],
         edges: [{ from: 'tpl', to: 'vip', color: JIN }, { from: 'wait', to: 'vip', color: FLOW }, { from: 'tpl', to: 'out', color: BAD, bend: -40 }],
         learned: 3,
@@ -112,8 +113,8 @@
         chips: [{ label: 'Renders', value: 'True', tone: 'ok' }, { label: 'Matches', value: 'gold only', tone: 'ok' }, { label: 'Gold vouchers', value: 'sending', tone: 'ok' }, { label: 'Test tab', value: 'N/A', tone: 'warn' }],
         nodes: { wait: {}, vip: { badge: 'True', badgeTone: 'ok' }, email2: { label: 'Gold voucher', sub: '20% off', badge: 'sent', badgeTone: 'ok' } },
         cards: [
-          { id: 'tpl', x: 230, y: 100, w: 320, title: 'Condition (code editor)', code: '{% set tier = "gold" %}\n{% if tier == "gold" %}True{% else %}False{% endif %}' },
-          { id: 'out', x: 650, y: 100, w: 220, title: 'Renders as', code: 'True', tone: 'ok' },
+          { id: 'tpl', x: 260, y: 420, w: 320, title: 'Condition (code editor)', code: '{% set tier = "gold" %}\n{% if tier == "gold" %}True{% else %}False{% endif %}' },
+          { id: 'out', x: 610, y: 430, w: 220, title: 'Renders as', code: 'True', tone: 'ok' },
         ],
         edges: [{ from: 'tpl', to: 'vip', color: JIN }, { from: 'wait', to: 'vip', color: FLOW }, { from: 'vip', to: 'email2', color: OK, label: 'match' }],
         learned: 4,
@@ -160,8 +161,8 @@
         chips: [{ label: 'Template prints', value: '1.8' }, { label: 'Node waits', value: '1 h', tone: 'bad' }, { label: 'Voucher', value: '48 min early', tone: 'bad' }, { label: 'Rounding', value: 'down', tone: 'warn' }],
         nodes: { wait: { sub: 'dynamic, hours', tone: 'bad', badge: 'waits 1 h', badgeTone: 'bad' }, cond2: {}, email2: { tone: 'warn', badge: 'too early', badgeTone: 'warn' } },
         cards: [
-          { id: 'tpl', x: 450, y: 100, w: 300, title: 'Wait node (dynamic)', code: '{% set hours = 1.8 %}\n{{ hours }}' },
-          { id: 'out', x: 830, y: 460, w: 220, title: 'Renders as', code: '1.8 → waits 1 h', tone: 'bad' },
+          { id: 'tpl', x: 330, y: 430, w: 300, title: 'Wait node (dynamic)', code: '{% set hours = 1.8 %}\n{{ hours }}' },
+          { id: 'out', x: 680, y: 430, w: 220, title: 'Renders as', code: '1.8 → waits 1 h', tone: 'bad' },
         ],
         edges: [{ from: 'tpl', to: 'wait', color: JIN }, { from: 'wait', to: 'cond2', color: FLOW }, { from: 'cond2', to: 'email2', color: FLOW }],
         learned: 5,
@@ -178,8 +179,8 @@
         chips: [{ label: 'Template prints', value: '2' }, { label: 'Node waits', value: '2 h', tone: 'ok' }, { label: 'Voucher', value: 'on time', tone: 'ok' }, { label: 'Rounding', value: 'ceil', tone: 'ok' }],
         nodes: { wait: { sub: 'dynamic, hours', badge: 'waits 2 h', badgeTone: 'ok' }, cond2: {}, email2: { badge: 'on time', badgeTone: 'ok' } },
         cards: [
-          { id: 'tpl', x: 450, y: 100, w: 320, title: 'Wait node (dynamic)', code: '{% set hours = 1.8 %}\n{{ hours | round(method="ceil") | int }}' },
-          { id: 'out', x: 830, y: 460, w: 200, title: 'Renders as', code: '2', tone: 'ok' },
+          { id: 'tpl', x: 330, y: 430, w: 320, title: 'Wait node (dynamic)', code: '{% set hours = 1.8 %}\n{{ hours | round(method="ceil") | int }}' },
+          { id: 'out', x: 680, y: 430, w: 200, title: 'Renders as', code: '2', tone: 'ok' },
         ],
         edges: [{ from: 'tpl', to: 'wait', color: JIN }, { from: 'wait', to: 'cond2', color: FLOW }, { from: 'cond2', to: 'email2', color: OK }],
         learned: 5,
@@ -198,7 +199,7 @@
         changed: [['+', 'A/B split 50 : 50 before the voucher emails'], ['~', 'Distribution: custom (On event)']],
         chips: [{ label: 'Trigger', value: 'On event' }, { label: 'Distribution', value: 'custom 50:50', tone: 'ok' }, { label: 'Auto winner', value: 'not available', tone: 'warn' }, { label: 'Variant', value: 'sticky', tone: 'ok' }],
         nodes: { wait: { sub: '2 days (fixed)' }, cond2: { badge: 'match', badgeTone: 'ok' }, ab: { badge: 'Maya → B' } },
-        cards: [{ id: 'var', x: 110, y: 450, w: 230, title: 'Variants', lines: ['A: 10% off', 'B: free shipping'] }],
+        cards: [{ id: 'var', x: 880, y: 420, w: 200, title: 'Variants', lines: ['A: 10% off', 'B: free shipping'] }],
         edges: [{ from: 'wait', to: 'cond2', color: FLOW }, { from: 'cond2', to: 'ab', color: OK }, { from: 'ab', to: 'var', color: FLOW }],
         learned: 6,
       },
