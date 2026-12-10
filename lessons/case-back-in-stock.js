@@ -12,7 +12,6 @@
   const TPL = '{% set item = catalogs.products.item_by_id(api_trigger_params.item_id) %}\n{% if not item %}{% abort %}{% endif %}\n<p>Good news, {{ customer.first_name | default("there", true) }}: {{ item.title }} is back.</p>';
 
   LESSONS['case-back-in-stock'] = {
-    flow: true, // scenario-style: animated edges run left to right
     title: 'Back in Stock',
     summary: 'Maya asks to be told when a sold-out lamp returns. Capture the subscription, find out why "when the catalog changes" isn\'t a trigger, compare a daily scan with an API trigger, and send exactly one email per subscription.',
     minutes: 13, level: 'Intermediate',
@@ -229,11 +228,11 @@
         changed: [['+', 'Customer limit = current stock'], ['+', 'Over-limit output handled separately']],
         chips: [{ label: 'Emails / sub', value: '1', tone: 'ok' }, { label: 'Units', value: '40' }, { label: 'Emailed now', value: '40', tone: 'ok' }, { label: 'Over limit', value: '260', tone: 'warn' }],
         nodes: {
-          erp: { badge: '40 units', badgeTone: 'ok' },
-          trigger: { label: 'API trigger', sub: 'item_restocked' },
-          cond: { sub: 'consent ✓ · not bought<br>no back_in_stock_sent', badge: '300 pass' },
-          limit: { sub: 'limit = stock (40)', badge: '40 / 260', badgeTone: 'warn' },
-          email: { badge: '40', badgeTone: 'ok' },
+          erp: { x: 90, badge: '40 units', badgeTone: 'ok' },
+          trigger: { x: 285, label: 'API trigger', sub: 'item_restocked' },
+          cond: { x: 490, sub: 'consent ✓ · not bought<br>no back_in_stock_sent', badge: '300 pass' },
+          limit: { x: 700, sub: 'limit = stock (40)', badge: '40 / 260', badgeTone: 'warn' },
+          email: { x: 905, badge: '40', badgeTone: 'ok' },
         },
         edges: [
           { from: 'erp', to: 'trigger', color: API },

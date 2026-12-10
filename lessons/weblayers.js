@@ -125,7 +125,7 @@
         nodes: { editor: { label: 'Design canvas', sub: 'shows {{ … }} as text', tone: 'warn' }, server: { badge: 'Test tab', badgeTone: 'ok' }, page: { sub: 'Hi Maya, free shipping…' } },
         cards: [{ id: 'html', x: 200, y: 340, w: 310, title: 'HTML', code: 'Hi {{ customer.first_name | default("there", true) }},\n[[ headline ]]' }],
         edges: [
-          { from: 'html', to: 'editor', color: W.BAD, label: 'not rendered', dashed: true },
+          { from: 'html', to: 'editor', color: W.BAD, label: 'not rendered', dashed: true, dots: false },
           { from: 'html', to: 'server', color: W.RENDER, label: 'Test → Maya' },
           { from: 'server', to: 'page', color: W.SHOW },
         ],

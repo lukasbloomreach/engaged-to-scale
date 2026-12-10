@@ -15,7 +15,6 @@
   const FLOW = '#c0613f', OLD = '#8a7a5c', NEW = '#3f6f9a', OK = '#3f8f5a', BAD = '#c2412d';
 
   LESSONS['scenario-editing'] = {
-    flow: true, // scenario-style: animated edges run left to right
     title: 'Editing a Running Scenario',
     summary: 'The welcome journey is live with 1,200 customers waiting. Change the wait, the emails, the A/B split and the attributes, then stop and re-run it, and see who gets which version.',
     minutes: 10, level: 'Intermediate',
@@ -58,7 +57,7 @@
         callouts: [{ type: 'watch', text: 'For a day or two the voucher send volume looks odd: the old 2-day group and the new 1-day group arrive on the same day.' }],
         changed: [['~', 'Wait 2 days → 1 day'], ['-', '1,200 waiting still get 2 days']],
         chips: [{ label: 'Status', value: 'Active', tone: 'ok' }, { label: 'Waiting', value: '1,200 old + new' }, { label: 'Version', value: 'v2' }, { label: 'Released early', value: '0', tone: 'warn' }],
-        nodes: { email: {}, wait: { sub: '1 day (new)', badge: '1,200 on old 2 days', badgeTone: 'warn' }, cond2: {} },
+        nodes: { email: { x: 180 }, wait: { x: 500, sub: '1 day (new)', badge: '1,200 on old 2 days', badgeTone: 'warn' }, cond2: { x: 820 } },
         cards: [{ x: 420, y: 420, w: 320, title: 'Who waits how long', lines: ['already waiting (1,200): <b>2 days</b>', 'arrive after the save: <b>1 day</b>', 'shorter wait ≠ early release'] }],
         edges: [{ from: 'email', to: 'wait', color: NEW, label: 'new: 1 day' }, { from: 'wait', to: 'cond2', color: OLD, label: 'old: 2 days' }],
         learned: 1,
@@ -83,8 +82,8 @@
         ],
         changed: [['~', 'Split 50 : 50 → 20 : 80'], ['-', 'Old and new assignments mixed in one test']],
         chips: [{ label: 'Status', value: 'Active', tone: 'ok' }, { label: 'Ratio', value: '20 : 80', tone: 'bad' }, { label: 'Evaluation', value: 'skewed', tone: 'bad' }, { label: 'Assigned before', value: 'keep variant', tone: 'warn' }],
-        nodes: { cond2: {}, ab: { sub: '20 : 80 (changed)', tone: 'bad', badge: 'mixed test', badgeTone: 'bad' }, email2: { label: 'Variant A', sub: '10% off' } },
-        cards: [{ x: 250, y: 410, w: 300, title: 'Variant B (free shipping)', lines: ['week 1: 50% of entrants', 'week 2: 80% of entrants', 'same customers stay in B'] }],
+        nodes: { cond2: { x: 180 }, ab: { x: 500, sub: '20 : 80 (changed)', tone: 'bad', badge: 'mixed test', badgeTone: 'bad' }, email2: { x: 820, label: 'Variant A', sub: '10% off' } },
+        cards: [{ x: 500, y: 410, w: 300, title: 'Variant B (free shipping)', lines: ['week 1: 50% of entrants', 'week 2: 80% of entrants', 'same customers stay in B'] }],
         edges: [{ from: 'cond2', to: 'ab', color: FLOW }, { from: 'ab', to: 'email2', color: BAD, label: '20%' }],
         learned: 2,
       },
@@ -95,7 +94,7 @@
         callouts: [{ type: 'key', text: 'Treat a running A/B split as read-only. Any change in ratio or variants starts a new test.' }],
         changed: [['-', 'Old split no longer fed'], ['+', 'Condition → free-shipping email']],
         chips: [{ label: 'Status', value: 'Active', tone: 'ok' }, { label: 'Ratio', value: 'old test closed', tone: 'ok' }, { label: 'Evaluation', value: 'clean', tone: 'ok' }, { label: 'Version', value: 'v4' }],
-        nodes: { cond2: {}, ab: { tone: 'ghost', sub: 'old test, frozen' }, email2: { label: 'Free shipping', sub: 'winner (B)', badge: 'all new arrivals', badgeTone: 'ok' } },
+        nodes: { cond2: { x: 180 }, ab: { x: 500, y: 410, tone: 'ghost', sub: 'old test, frozen' }, email2: { x: 820, label: 'Free shipping', sub: 'winner (B)', badge: 'all new arrivals', badgeTone: 'ok' } },
         edges: [{ from: 'cond2', to: 'email2', color: NEW, label: 'new path' }],
         learned: 3,
       },
@@ -139,7 +138,7 @@
         callouts: [{ type: 'watch', text: 'This is also why the docs warn against waits longer than 7 days: a stop or a technical error drops everyone in the wait node.' }],
         changed: [['-', '1,200 waiting customers aborted']],
         chips: [{ label: 'Status', value: 'Stopped', tone: 'bad' }, { label: 'Waiting', value: '0', tone: 'bad' }, { label: 'Lost customers', value: '1,200', tone: 'bad' }, { label: 'Pause option', value: 'none', tone: 'warn' }],
-        nodes: { email: { tone: 'ghost' }, wait: { tone: 'bad', badge: '1,200 dropped', badgeTone: 'bad' }, cond2: { tone: 'ghost' } },
+        nodes: { email: { x: 180, tone: 'ghost' }, wait: { x: 500, tone: 'bad', badge: '1,200 dropped', badgeTone: 'bad' }, cond2: { x: 820, tone: 'ghost' } },
         cards: [{ x: 420, y: 420, w: 320, title: 'Stop scenario', lines: ['Cancel', 'Finish and stop', '<b>Stop immediately</b> ← chosen'] }],
         edges: [{ from: 'wait', to: 'cond2', color: BAD, dashed: true, dots: false, label: 'aborted' }],
         learned: 4,

@@ -11,7 +11,6 @@
   const REQ = '#c98a1b', FLOW = '#3f6f9a', OK = '#3f8f5a', BAD = '#c2412d', API = '#7a5aa6';
 
   LESSONS['case-gdpr'] = {
-    flow: true, // scenario-style: animated edges run left to right
     title: 'GDPR Anonymisation',
     summary: 'Tom asks to be forgotten, and legal wants old profiles cleaned up. Learn what anonymization removes and keeps, why unflagged PII survives it, and how a wrong filter in a retention scenario erases far more than intended, with no undo.',
     minutes: 14, level: 'Advanced',

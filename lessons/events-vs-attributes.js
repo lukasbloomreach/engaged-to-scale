@@ -22,7 +22,7 @@
       shop: { x: 130, y: 120, kind: 'device', icon: '🛒', label: 'shop.example' },
       attrs: { x: 480, y: 120, kind: 'profile', icon: '👤', label: "Maya's attributes" },
       history: { x: 830, y: 120, kind: 'engine', icon: '📜', label: 'Event history' },
-      agg: { x: 480, y: 390, kind: 'engine', icon: '∑', label: 'Aggregate' },
+      agg: { x: 830, y: 390, kind: 'engine', icon: '∑', label: 'Aggregate' },
     },
     steps: [
       {
@@ -93,7 +93,7 @@
         chips: [{ label: 'Orders placed', value: '3' }, { label: 'Purchase events', value: '3', tone: 'ok' }, { label: 'Email shows', value: '450 EUR', tone: 'ok' }, { label: 'Can answer', value: 'all', tone: 'ok' }],
         nodes: { shop: { sub: 'web + store' }, attrs: { sub: 'first_name: Maya' }, history: { sub: 'purchase · 450 EUR<br>total_price, product_list,<br>payment_type', badge: 'trigger', badgeTone: 'ok' } },
         edges: [{ from: 'history', to: 'mail', color: OK, label: 'event.*' }],
-        cards: [{ id: 'mail', x: 480, y: 380, w: 300, title: 'Order confirmation (on-event)', code: 'Thanks for your order of {{ event.total_price }} EUR\n→ Thanks for your order of 450 EUR', tone: 'ok' }],
+        cards: [{ id: 'mail', x: 830, y: 380, w: 300, title: 'Order confirmation (on-event)', code: 'Thanks for your order of {{ event.total_price }} EUR\n→ Thanks for your order of 450 EUR', tone: 'ok' }],
         learned: 3,
       },
       {
@@ -131,7 +131,7 @@
         changed: [['+', 'Aggregate: last purchase = 15 Mar'], ['+', 'Aggregate: purchases in 30 days = 2']],
         chips: [{ label: 'Orders placed', value: '3' }, { label: 'Purchase events', value: '3', tone: 'ok' }, { label: 'Aggregate says', value: '15 Mar', tone: 'ok' }, { label: 'Can answer', value: 'all', tone: 'ok' }],
         nodes: { shop: { sub: 'web + store' }, attrs: { sub: 'first_name: Maya<br>email: maya@example.com' }, history: { sub: '1 Mar · 89<br>10 Mar · 25 (store)<br>15 Mar · 450', badge: '3 purchases' }, agg: { sub: 'last purchase: 15 Mar<br>purchases 30d: 2', badge: 'real time', badgeTone: 'ok' } },
-        edges: [{ from: 'history', to: 'agg', color: EV, label: 'computed from' }, { from: 'agg', to: 'attrs', color: OK, label: 'on profile' }],
+        edges: [{ from: 'history', to: 'agg', color: EV, label: 'computed from' }, { from: 'agg', to: 'attrs', color: OK, label: 'shown on profile', dashed: true, dots: false }],
         learned: 6,
       },
       {

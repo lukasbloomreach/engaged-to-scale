@@ -114,26 +114,26 @@ function renderDiagram(lesson, s) {
 
   const nodeHtml = Object.entries(s.nodes || {}).map(([id, o]) => {
     const n = { ...nodes[id], ...o };
-    return `<div class="node ${n.kind || ''} ${n.tone || ''}" style="left:${n.x / W * 100}%;top:${n.y / H * 100}%">
+    return `<div data-id="${id}" class="node ${n.kind || ''} ${n.tone || ''}" style="left:${n.x / W * 100}%;top:${n.y / H * 100}%">
       ${n.badge ? `<span class="badge ${n.badgeTone || ''}">${esc(n.badge)}</span>` : ''}
       <div class="icon">${n.icon || ''}</div><div class="nlabel">${esc(n.label)}</div>
       ${n.sub ? `<div class="nsub">${n.sub}</div>` : ''}</div>`;
   }).join('');
 
-  const cardHtml = (s.cards || []).map(c => `<div class="card ${c.tone || ''}" style="left:${c.x / W * 100}%;top:${c.y / H * 100}%;width:${(c.w || 300) / W * 100}%">
+  const cardHtml = (s.cards || []).map(c => `<div data-id="${c.id || ''}" class="card ${c.tone || ''}" style="left:${c.x / W * 100}%;top:${c.y / H * 100}%;width:${(c.w || 300) / W * 100}%">
       <div class="ctitle">${esc(c.title)}</div>
       ${c.code ? `<pre>${highlight(c.code)}</pre>` : ''}
       ${c.lines ? `<ul>${c.lines.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}</div>`).join('');
 
   $('diagram').innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${edges}</svg>${nodeHtml}${cardHtml}`;
-  fit();
+  fit(s.edges || []);
 }
 
 // Shrink boxes (not positions) until none overflow the diagram or overlap each other.
 // Uses offset* so the pop-in transform doesn't skew the measurement.
-function fit() {
+function fit(edges = []) {
   const d = $('diagram');
-  const boxes = () => [...d.querySelectorAll('.node, .card')].map(e => ({
+  const boxes = () => [...d.querySelectorAll('.node, .card')].map(e => ({ id: e.dataset.id,
     l: e.offsetLeft - e.offsetWidth / 2, t: e.offsetTop - e.offsetHeight / 2,
     r: e.offsetLeft + e.offsetWidth / 2, b: e.offsetTop + e.offsetHeight / 2,
   }));
@@ -141,7 +141,12 @@ function fit() {
     const bs = boxes(), W = d.clientWidth, H = d.clientHeight;
     if (bs.some(b => b.l < 0 || b.r > W || b.t < 10 || b.b > H)) return true;
     return bs.some((a, i) => bs.slice(i + 1).some(b =>
-      Math.min(a.r, b.r) - Math.max(a.l, b.l) > 4 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 4));
+      Math.min(a.r, b.r) - Math.max(a.l, b.l) > 4 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 4)) ||
+      // Connected boxes need room for the arrow between them.
+      edges.some(e => {
+        const a = bs.find(b => b.id === e.from), b = bs.find(b => b.id === e.to);
+        return a && b && Math.max(b.l - a.r, a.l - b.r, b.t - a.b, a.t - b.b) < W * 0.03;
+      });
   };
   let f = 1;
   d.style.setProperty('--fit', f);

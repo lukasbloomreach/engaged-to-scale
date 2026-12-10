@@ -68,7 +68,7 @@ h1 { font: 700 26px/1.2 var(--mono); margin: 4px 0; }
 .edge.dashed { stroke-dasharray: 6 6; }
 .elabel { font: 12px var(--mono); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: #eef1f2; stroke-width: 5px; }
 
-.node { position: absolute; transform: translate(-50%, -50%); min-width: 9.5em; max-width: 16em; text-align: center; padding: .7em 1em .65em;
+.node { position: absolute; transform: translate(-50%, -50%); min-width: 8em; max-width: 14em; text-align: center; padding: .7em 1em .65em;
   background: #fff; border: 2px solid #3a4a5a; border-radius: 12px; box-shadow: 0 5px 0 #c8d0d6; animation: pop .35s ease-out; }
 .node .icon { font-size: 1.7em; line-height: 1; }
 .nlabel { font: 700 1em var(--mono); }

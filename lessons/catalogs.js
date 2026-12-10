@@ -108,7 +108,7 @@
         changed: [['-', 'Filter on <code>brand</code> not available']],
         chips: [{ label: 'Items', value: '4,000' }, { label: 'Searchable', value: 'title, price', tone: 'warn' }, { label: 'Brand filter', value: 'blocked', tone: 'bad' }, { label: 'Catalog type', value: 'legacy', tone: 'warn' }],
         nodes: { catalog: { sub: 'searchable: title, price<br>brand: not searchable', badge: 'legacy', badgeTone: 'warn', tone: 'warn' }, email: { label: 'Recommendation', icon: '✨', sub: 'filter: brand = Lumo', badge: 'can\'t filter', badgeTone: 'bad', tone: 'bad' } },
-        edges: [{ from: 'email', to: 'catalog', color: BAD, label: 'filter brand', dashed: true, ctrl: [560, 400] }],
+        edges: [{ from: 'email', to: 'catalog', color: BAD, label: 'filter brand', dashed: true, dots: false, ctrl: [560, 400] }],
         learned: 5,
       },
       {

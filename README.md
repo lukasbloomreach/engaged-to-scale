@@ -26,8 +26,8 @@ A step has: `label` (timeline), `tag` (Setup / Problem / Solution / Recap), `tit
 `callouts` (`watch` / `key` / `good` / `live`), `changed` (`['+'|'-'|'~', html]`), `chips` (metrics above the
 diagram), `nodes` (which lesson nodes to show, with overrides), `edges` (animated dots; `bend` or `ctrl: [x, y]`),
 `cards` (code or bullet boxes), and `learned` (how many "You'll learn" items are ticked). The diagram is 1000 × 520.
-Set `flow: true` on a lesson that draws a scenario: the validator then rejects any animated edge that
-runs right to left (mark a deliberate loop with `back: true`).
+Diagrams read left to right, like the scenario canvas: the validator rejects any animated edge that
+runs right to left (mark a deliberate reply or loop with `back: true`).
 
 ## Accuracy rule
 

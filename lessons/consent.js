@@ -21,10 +21,10 @@
     legend: [[CON, 'consent event'], [ATT, 'attribute write'], [SEND, 'campaign send'], [BAD, 'problem']],
     nodes: {
       form: { x: 130, y: 120, kind: 'device', icon: '📝', label: 'Sign-up form' },
-      profile: { x: 480, y: 120, kind: 'profile', icon: '👤', label: 'Maya' },
-      campaign: { x: 830, y: 120, kind: 'engine', icon: '✉️', label: 'Newsletter' },
+      profile: { x: 830, y: 250, kind: 'profile', icon: '👤', label: 'Maya' },
+      campaign: { x: 480, y: 120, kind: 'engine', icon: '✉️', label: 'Newsletter' },
       page: { x: 130, y: 390, kind: 'device', icon: '⚙️', label: 'Consent page' },
-      doi: { x: 830, y: 390, kind: 'engine', icon: '🔁', label: 'Double opt-in' },
+      doi: { x: 480, y: 400, kind: 'engine', icon: '🔁', label: 'Double opt-in' },
     },
     steps: [
       {
@@ -111,7 +111,7 @@
         changed: [['+', '<code>double_opt_in</code> → email → confirm → <code>consent</code>']],
         chips: [{ label: 'newsletter', value: 'pending', tone: 'warn' }, { label: 'Confirmed by', value: 'inbox owner', tone: 'ok' }, { label: 'Proof stored', value: 'event + click', tone: 'ok' }, { label: 'Newsletter reaches', value: 'after confirm', tone: 'warn' }],
         nodes: { form: { sub: 'track double_opt_in' }, profile: { sub: 'newsletter: pending' }, doi: { sub: 'confirm email → consent', badge: 'scenario', badgeTone: 'ok' } },
-        edges: [{ from: 'form', to: 'doi', color: CON, label: 'double_opt_in', ctrl: [480, 330] }, { from: 'doi', to: 'profile', color: CON, label: 'consent ✓', bend: -80 }],
+        edges: [{ from: 'form', to: 'doi', color: CON, label: 'double_opt_in' }, { from: 'doi', to: 'profile', color: CON, label: 'consent ✓' }],
         learned: 5,
       },
       {
@@ -125,8 +125,8 @@
         ],
         changed: [['+', 'Consent page link in the footer'], ['~', 'sms → revoked by Maya, newsletter kept']],
         chips: [{ label: 'newsletter', value: 'granted', tone: 'ok' }, { label: 'sms', value: 'revoked', tone: 'ok' }, { label: 'Proof stored', value: 'source: page', tone: 'ok' }, { label: 'Newsletter reaches', value: 'Maya', tone: 'ok' }],
-        nodes: { page: { sub: '☑ newsletter<br>☐ sms', badge: 'her choice', badgeTone: 'ok' }, profile: { sub: 'newsletter ✓<br>sms ✗ (by Maya)' }, campaign: { sub: 'footer: {{ consent.page }}' } },
-        edges: [{ from: 'campaign', to: 'page', color: SEND, label: 'link', ctrl: [480, 330] }, { from: 'page', to: 'profile', color: CON, label: 'consent' }],
+        nodes: { page: { sub: '☑ newsletter<br>☐ sms', badge: 'her choice', badgeTone: 'ok' }, profile: { sub: 'newsletter ✓<br>sms ✗ (by Maya)' }, campaign: { x: 130, y: 120, sub: 'footer: {{ consent.page }}' } },
+        edges: [{ from: 'campaign', to: 'page', color: SEND, label: 'link' }, { from: 'page', to: 'profile', color: CON, label: 'consent' }],
         learned: 5,
       },
       {
@@ -167,8 +167,8 @@
             <li>The consent check happens in the <b>campaign's category</b>, not in Jinja. Keep General consent for transactional messages.</li>
           </ul>`,
         chips: [{ label: 'newsletter', value: 'granted', tone: 'ok' }, { label: 'sms', value: 'revoked', tone: 'ok' }, { label: 'Proof stored', value: 'events', tone: 'ok' }, { label: 'Newsletter reaches', value: 'Maya', tone: 'ok' }],
-        nodes: { form: { sub: 'double_opt_in' }, profile: { sub: 'newsletter ✓<br>sms ✗', badge: 'auditable', badgeTone: 'ok' }, campaign: { sub: 'category: newsletter', badge: 'sends', badgeTone: 'ok' }, page: { sub: 'self-service' }, doi: { sub: 'confirm → consent' } },
-        edges: [{ from: 'doi', to: 'profile', color: CON, bend: -80 }, { from: 'page', to: 'profile', color: CON }, { from: 'campaign', to: 'profile', color: SEND }],
+        nodes: { form: { sub: 'double_opt_in' }, profile: { sub: 'newsletter ✓<br>sms ✗', badge: 'auditable', badgeTone: 'ok' }, campaign: { sub: 'category: newsletter', badge: 'sends', badgeTone: 'ok' }, page: { sub: 'self-service' }, doi: { y: 270, sub: 'confirm → consent' } },
+        edges: [{ from: 'doi', to: 'profile', color: CON }, { from: 'page', to: 'profile', color: CON }, { from: 'campaign', to: 'profile', color: SEND }],
         learned: 6,
       },
     ],

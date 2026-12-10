@@ -114,8 +114,8 @@
         ],
         changed: [['+', 'Running aggregate <code>last › session_start › country</code> on each purchase']],
         chips: [{ label: 'Attaches to', value: 'each event', tone: 'ok' }, { label: 'DE revenue', value: '€240', tone: 'ok' }, { label: 'In Jinja', value: 'no', tone: 'bad' }, { label: 'Definitions', value: '4' }],
-        nodes: { sessions: { sub: 'country: DE' }, events: { sub: '#1001 · #1002 · #1004', badge: '+ country: DE', badgeTone: 'ok' }, running: { sub: 'last › session_start › country', badge: 'event attribute', badgeTone: 'ok' } },
-        edges: [{ from: 'sessions', to: 'running', color: EV, label: 'country', ctrl: [500, 500] }, { from: 'running', to: 'events', color: AGG, label: 'per purchase', ctrl: [520, 260] }],
+        nodes: { sessions: { x: 150, y: 270, sub: 'country: DE' }, events: { x: 850, y: 270, sub: '#1001 · #1002 · #1004', badge: '+ country: DE', badgeTone: 'ok' }, running: { x: 500, y: 270, sub: 'last › session_start › country', badge: 'event attribute', badgeTone: 'ok' } },
+        edges: [{ from: 'sessions', to: 'running', color: EV, label: 'country' }, { from: 'running', to: 'events', color: AGG, label: 'per purchase' }],
         learned: 4,
       },
       {
@@ -125,7 +125,7 @@
         callouts: [{ type: 'live', text: 'Rendered: <code>Container aggregates can only be accessed with constant string keys</code> (a compile error, so nothing is sent).' }],
         changed: [['+', '<code>{% set a = "total_spent" %}</code>'], ['-', 'Compile error']],
         chips: [{ label: 'Compiles', value: 'no', tone: 'bad' }, { label: 'Key', value: 'variable', tone: 'bad' }, { label: 'Output', value: 'none', tone: 'bad' }, { label: 'Sent', value: '0', tone: 'bad' }],
-        nodes: { maya: { sub: 'total_spent: 240' }, jinja: { tone: 'bad', badge: 'compile error', badgeTone: 'bad' } },
+        nodes: { maya: { x: 150, y: 110, sub: 'total_spent: 240' }, jinja: { tone: 'bad', badge: 'compile error', badgeTone: 'bad' } },
         cards: [
           { id: 'tpl', x: 170, y: 330, w: 280, title: 'Email template', code: '{% set a = "total_spent" %}\n{{ aggregates[a] }}' },
           { id: 'err', x: 830, y: 360, w: 280, title: 'Bloomreach says', code: 'Container aggregates can only be accessed with constant string keys', tone: 'bad' },
@@ -143,7 +143,7 @@
         ],
         changed: [['~', 'Variable → literal name'], ['-', 'Still a compile error, even in a dead branch']],
         chips: [{ label: 'Compiles', value: 'no', tone: 'bad' }, { label: 'Key', value: 'name', tone: 'bad' }, { label: 'Dead branch', value: 'still fails', tone: 'bad' }, { label: 'Sent', value: '0', tone: 'bad' }],
-        nodes: { maya: { sub: 'total_spent: 240' }, jinja: { tone: 'bad', badge: 'compile error', badgeTone: 'bad' } },
+        nodes: { maya: { x: 150, y: 110, sub: 'total_spent: 240' }, jinja: { tone: 'bad', badge: 'compile error', badgeTone: 'bad' } },
         cards: [
           { id: 'tpl', x: 170, y: 330, w: 280, title: 'Email template', code: '{% if false %}\n  {{ aggregates["total_spent"] }}\n{% endif %}' },
           { id: 'err', x: 830, y: 360, w: 280, title: 'Bloomreach says', code: "Cannot use 'total_spent' as an ID for aggregates", tone: 'bad' },
@@ -161,11 +161,11 @@
         ],
         changed: [['~', 'Name → literal aggregate ID'], ['+', '<code>default</code> fallback']],
         chips: [{ label: 'Key', value: 'literal ID', tone: 'ok' }, { label: 'Branching', value: 'if/elif', tone: 'ok' }, { label: 'Running aggs', value: 'not in Jinja', tone: 'warn' }, { label: 'Output', value: 'placeholder', tone: 'warn' }],
-        nodes: { maya: { sub: 'total_spent: 240' }, jinja: { badge: 'pattern', badgeTone: 'ok' } },
+        nodes: { maya: { x: 150, y: 110, sub: 'total_spent: 240' }, jinja: { x: 680, badge: 'pattern', badgeTone: 'ok' } },
         cards: [
           { id: 'tpl', x: 200, y: 330, w: 320, title: 'Pattern (placeholder ID)', code: 'You\'ve spent €{{ aggregates["<total_spent_id>"]\n  | default(0) }} with us.' },
         ],
-        edges: [{ from: 'tpl', to: 'jinja', color: TPL }, { from: 'maya', to: 'jinja', color: AGG, label: 'aggregates', ctrl: [800, 330] }],
+        edges: [{ from: 'tpl', to: 'jinja', color: TPL }, { from: 'maya', to: 'jinja', color: AGG, label: 'aggregates' }],
         learned: 6,
       },
       {

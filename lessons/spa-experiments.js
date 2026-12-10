@@ -145,8 +145,8 @@
         ],
         changed: [['+', 'Trigger: dataLayer event <code>engagement.activate</code>'], ['+', 'Push on every size change']],
         chips: [{ label: 'Variant shown', value: 'right size', tone: 'ok' }, { label: 'Mode', value: 'non-flickering', tone: 'ok' }, { label: 'Size changes', value: 'dataLayer', tone: 'ok' }, { label: 'Source', value: 'docs' }],
-        nodes: { router: { sub: '/p/lamp-42 (same)' }, sdk: { sub: 'targeting re-checked', badge: 'triggered', badgeTone: 'ok' }, dom: { sub: 'Only 3 left (size L)' }, react: { sub: 'size change → push' }, dl: { sub: 'engagement.activate', badge: 'push', badgeTone: 'ok' } },
-        cards: [{ id: 'push', x: 490, y: 380, w: 280, title: 'On size change', code: 'dataLayer.push({\n  "event": "engagement.activate"\n});' }],
+        nodes: { router: { sub: '/p/lamp-42 (same)' }, sdk: { x: 660, sub: 'targeting re-checked', badge: 'triggered', badgeTone: 'ok' }, dom: { x: 890, sub: 'Only 3 left (size L)' }, react: { x: 110, sub: 'size change → push' }, dl: { x: 640, y: 400, sub: 'engagement.activate', badge: 'push', badgeTone: 'ok' } },
+        cards: [{ id: 'push', x: 370, y: 400, w: 230, title: 'On size change', code: 'dataLayer.push({\n  "event": "engagement.activate"\n});' }],
         edges: [
           { from: 'react', to: 'push', color: S.NAV },
           { from: 'push', to: 'dl', color: S.DL },

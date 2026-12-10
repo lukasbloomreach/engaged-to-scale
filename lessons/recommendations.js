@@ -52,8 +52,8 @@
     ],
     legend: [[R.TPL, 'template'], [R.DATA, 'customer history'], [R.REC, 'recommended items'], [R.OUT, 'rendered output'], [R.ERR, 'error']],
     nodes: {
-      profile: { x: 260, y: 90, kind: 'profile', icon: '👤', label: 'Maya' },
-      model: { x: 740, y: 90, kind: 'model', icon: '🎯', label: 'Recommendation' },
+      profile: { x: 170, y: 90, kind: 'profile', icon: '👤', label: 'Maya' },
+      model: { x: 400, y: 90, kind: 'model', icon: '🎯', label: 'Recommendation' },
       engine: { x: 500, y: 300, kind: 'engine', icon: '⚙️', label: 'Bloomreach Jinja', sub: 'email render' },
     },
     steps: [

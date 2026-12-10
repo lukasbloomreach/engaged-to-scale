@@ -33,7 +33,7 @@
     nodes: {
       emails: { x: 150, y: 110, icon: '✉️', label: 'Email templates' },
       snippet: { x: 500, y: 110, icon: '🧩', label: 'Snippet', sub: 'Asset Manager' },
-      cond: { x: 850, y: 110, icon: '🔀', label: 'Condition node', sub: 'scenario' },
+      cond: { x: 150, y: 110, icon: '🔀', label: 'Condition node', sub: 'scenario' },
       engine: { x: 500, y: 320, kind: 'engine', icon: '⚙️', label: 'Bloomreach Jinja', sub: 'sandboxed fork' },
     },
     steps: [
@@ -180,7 +180,7 @@
           </ul>`,
         callouts: [{ type: 'key', text: 'One snippet, many callers: fix it once, every template gets the fix.' }],
         chips: chips(['1', 'ok'], ['yes', 'ok'], ['yes', 'ok'], ['everywhere', 'ok']),
-        nodes: { emails: { badge: '24 calls', badgeTone: 'ok' }, snippet: { badge: '1 copy', badgeTone: 'ok', sub: 'params.voucherCode' }, cond: { badge: 'True / False', badgeTone: 'ok' }, engine: { badge: 'rendered', badgeTone: 'ok' } },
+        nodes: { emails: { badge: '24 calls', badgeTone: 'ok' }, snippet: { y: 210, badge: '1 copy', badgeTone: 'ok', sub: 'params.voucherCode' }, cond: { y: 300, badge: 'True / False', badgeTone: 'ok' }, engine: { x: 850, y: 210, badge: 'rendered', badgeTone: 'ok' } },
         edges: [{ from: 'emails', to: 'snippet', color: T }, { from: 'cond', to: 'snippet', color: T }, { from: 'snippet', to: 'engine', color: D }],
         learned: 6,
       },

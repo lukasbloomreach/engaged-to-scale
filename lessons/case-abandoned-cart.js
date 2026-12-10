@@ -12,7 +12,6 @@
   const GUARDED = '{% set lines = [] %}\n{% for p in products %}\n{% set item = catalog[p.product_id] %}\n{% if item and item.stock > 0 %}\n{% append item.price * p.quantity to lines %}\n<p><img src="{{ item.image | default("https://shop.example/i/none.png", true) }}"> {{ item.title }} x{{ p.quantity }}: {{ "%.2f" | format(item.price * p.quantity) }} EUR</p>\n{% endif %}\n{% endfor %}\n{% if lines | length == 0 %}{% abort %}{% endif %}\n<p>Total: {{ "%.2f" | format(lines | sum) }} EUR</p>';
 
   LESSONS['case-abandoned-cart'] = {
-    flow: true, // scenario-style: animated edges run left to right
     title: 'Abandoned Cart',
     summary: 'Time to use everything at once: build the abandoned cart flow for shop.example from a brief, watch the first draft spam buyers, then fix it with conditions, consent, the catalog, a guarded Jinja block and a weblayer for anonymous carts.',
     minutes: 14, level: 'Intermediate',
@@ -143,10 +142,10 @@
         changed: [['+', 'Consent check before and after the wait'], ['+', 'No A/B split in last 7 days'], ['+', 'A/B split with control group']],
         chips: [{ label: 'Emails / cart', value: '≤1 / 7 days', tone: 'ok' }, { label: 'Consent', value: 'checked ×2', tone: 'ok' }, { label: 'Control group', value: 'yes', tone: 'ok' }, { label: 'Emails sent', value: '~150' }],
         nodes: {
-          trigger: { sub: 'cart_update<br>+ email + consent<br>+ no split in 7 d' }, wait: {},
-          cond: { sub: 'consent still ✓<br>A and not B and C', badge: 'pass', badgeTone: 'ok' },
-          ab: { sub: 'variant / control', badge: 'uplift', badgeTone: 'ok' },
-          email: { badge: 'variant only', badgeTone: 'ok' },
+          trigger: { x: 100, sub: 'cart_update<br>+ email + consent<br>+ no split in 7 d' }, wait: { x: 300 },
+          cond: { x: 500, sub: 'consent still ✓<br>A and not B and C', badge: 'pass', badgeTone: 'ok' },
+          ab: { x: 700, sub: 'variant / control', badge: 'uplift', badgeTone: 'ok' },
+          email: { x: 900, badge: 'variant only', badgeTone: 'ok' },
         },
         edges: [
           { from: 'trigger', to: 'wait', color: FLOW },

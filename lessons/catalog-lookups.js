@@ -50,8 +50,8 @@
     ],
     legend: [[C.TPL, 'template'], [C.DATA, 'profile data'], [C.CAT, 'catalog lookup'], [C.OUT, 'rendered output'], [C.ERR, 'error']],
     nodes: {
-      profile: { x: 260, y: 90, kind: 'profile', icon: '👤', label: 'Maya' },
-      catalog: { x: 740, y: 90, kind: 'catalog', icon: '🗂️', label: 'Catalog' },
+      profile: { x: 170, y: 90, kind: 'profile', icon: '👤', label: 'Maya' },
+      catalog: { x: 400, y: 90, kind: 'catalog', icon: '🗂️', label: 'Catalog' },
       engine: { x: 500, y: 300, kind: 'engine', icon: '⚙️', label: 'Bloomreach Jinja', sub: 'email render' },
     },
     steps: [
